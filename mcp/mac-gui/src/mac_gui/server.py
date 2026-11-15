@@ -332,6 +332,45 @@ def gui_click(
 
 
 @mcp.tool()
+def gui_drag(
+    app: str,
+    x1: float,
+    y1: float,
+    x2: float,
+    y2: float,
+    space: str = "image",
+    dry_run: bool = False,
+) -> str:
+    """Drag with the left button from one point to another, both inside the target app.
+
+    Use it only where the app has no menu or button for the job. Coordinates work as in
+    gui_click. The drag is refused unless the top window at both points belongs to the app,
+    and the button is released if the guard stops the run.
+    """
+    args = {"x1": x1, "y1": y1, "x2": x2, "y2": y2, "space": space}
+
+    def planner(bundle: str, pid: int | None) -> Plan:
+        start, start_problems = _point(bundle, pid, x1, y1, space)
+        end, end_problems = _point(bundle, pid, x2, y2, space)
+        problems = start_problems + end_problems
+        if start is None or end is None:
+            return Plan([], lambda: {}, problems)
+        steps = events.build_drag(*start, *end)
+
+        def guard() -> None:
+            apps.require_frontmost(bundle)
+            _require_hit(pid, *start)
+            _require_hit(pid, *end)
+
+        def execute() -> dict:
+            return {"events_posted": events.send(steps, pid, guard)}
+
+        return Plan([s.label for s in steps], execute, problems, details={"start": start, "end": end})
+
+    return _input("gui_drag", app, args, dry_run, planner)
+
+
+@mcp.tool()
 def gui_type(app: str, text: str, dry_run: bool = False) -> str:
     """Type literal text into the frontmost allowlisted app. \\n is Return and \\t is Tab."""
     args = {"text": text}

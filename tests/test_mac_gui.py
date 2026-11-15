@@ -37,7 +37,7 @@ PROJECT = REPO / "mcp" / "mac-gui"
 SOURCE = PROJECT / "src" / "mac_gui"
 UV = shutil.which("uv") or str(Path.home() / ".local/bin/uv")
 REKORDBOX = "com.pioneerdj.rekordboxdj"
-INPUT_TOOLS = {"gui_ax_press", "gui_menu", "gui_click", "gui_type", "gui_key", "gui_scroll", "gui_activate"}
+INPUT_TOOLS = {"gui_ax_press", "gui_menu", "gui_click", "gui_drag", "gui_type", "gui_key", "gui_scroll", "gui_activate"}
 ALL_TOOLS = INPUT_TOOLS | {"gui_screenshot", "gui_ax_tree", "gui_status"}
 BUNDLE_PATHS = {
     "com.pioneerdj.rekordboxdj": "/Applications/rekordbox 7/rekordbox.app",
@@ -53,6 +53,7 @@ def input_calls(app: str) -> list[tuple[str, dict]]:
         ("gui_ax_press", {"app": app, "role": "AXButton", "title": "OK", "dry_run": True}),
         ("gui_menu", {"app": app, "path": ["File", "Import"], "dry_run": True}),
         ("gui_click", {"app": app, "x": 10, "y": 10, "space": "screen", "dry_run": True}),
+        ("gui_drag", {"app": app, "x1": 10, "y1": 10, "x2": 20, "y2": 20, "space": "screen", "dry_run": True}),
         ("gui_type", {"app": app, "text": "hello", "dry_run": True}),
         ("gui_key", {"app": app, "keys": "return", "dry_run": True}),
         ("gui_scroll", {"app": app, "x": 10, "y": 10, "direction": "down", "space": "screen", "dry_run": True}),
@@ -328,6 +329,38 @@ class Guards(unittest.TestCase):
         self.assertFalse(result["ok"])
         self.assert_no_output()
 
+    def test_drag_needs_both_points_over_the_target_app(self):
+        def only_start_is_ours(x, y):
+            pid = 4242 if x < 15 else 999
+            return windows.Window(1, pid, "Owner", "", 0, 0, 5000, 5000, 0, True)
+
+        with mock.patch.object(windows, "window_at", only_start_is_ours):
+            result = json.loads(server.gui_drag("rekordbox", 10, 10, 20, 20, space="screen"))
+        self.assertFalse(result["ok"])
+        self.assertIn("not the target app", result["refused"])
+        self.assert_no_output()
+
+    def test_drag_inside_the_target_app_posts_a_full_drag(self):
+        result = json.loads(server.gui_drag("rekordbox", 10, 10, 20, 20, space="screen"))
+        self.assertTrue(result["ok"])
+        self.assertTrue(self.posted[1].startswith("left down"))
+        self.assertTrue(self.posted[-1].startswith("left up"))
+
+    def test_drag_releases_the_button_if_the_guard_stops_it(self):
+        steps = events.build_drag(0, 0, 10, 10, hops=3)
+        calls = {"n": 0}
+
+        def guard():
+            calls["n"] += 1
+            if calls["n"] == 4:
+                raise Refused("window moved")
+
+        with self.assertRaises(events.Aborted):
+            events.send(steps, 4242, guard)
+        self.assertEqual(self.posted[:2], [steps[0].label, steps[1].label])
+        self.assertEqual(self.posted[-1], steps[-1].label)
+        self.assertTrue(steps[-1].label.startswith("left up"))
+
     def test_click_over_another_app_is_refused(self):
         self.top_pid = 999
         result = json.loads(server.gui_click("rekordbox", 10, 10, space="screen"))
@@ -538,6 +571,50 @@ class FixtureReads(unittest.TestCase):
 
     def test_hit_test_ignores_points_off_every_display(self):
         self.assertIsNone(windows.window_at(-1_000_000, -1_000_000))
+
+
+class DockOverlayHitTest(unittest.TestCase):
+    """The Dock keeps a full-display window at layer 20 that takes no clicks."""
+
+    DISPLAYS = [(0.0, 0.0, 1728.0, 1117.0)]
+
+    @staticmethod
+    def info(owner, x, y, width, height, layer=0, pid=1):
+        return {
+            "kCGWindowOwnerName": owner,
+            "kCGWindowOwnerPID": pid,
+            "kCGWindowLayer": layer,
+            "kCGWindowAlpha": 1.0,
+            "kCGWindowBounds": {"X": x, "Y": y, "Width": width, "Height": height},
+        }
+
+    def top_at(self, infos, x, y):
+        with (
+            mock.patch.object(windows.Quartz, "CGWindowListCopyWindowInfo", lambda *a: infos),
+            mock.patch.object(windows, "_display_bounds", lambda: self.DISPLAYS),
+        ):
+            return windows.window_at(x, y)
+
+    def test_skips_dock_window_that_covers_a_display(self):
+        infos = [
+            self.info("Dock", 0, 0, 1728, 1117, layer=20, pid=9),
+            self.info("rekordbox", 0, 33, 1680, 1084, pid=72),
+        ]
+        self.assertEqual(self.top_at(infos, 16, 403).owner, "rekordbox")
+
+    def test_real_dock_bar_still_blocks(self):
+        infos = [
+            self.info("Dock", 400, 1050, 900, 67, layer=20, pid=9),
+            self.info("rekordbox", 0, 33, 1680, 1084, pid=72),
+        ]
+        self.assertEqual(self.top_at(infos, 500, 1080).owner, "Dock")
+
+    def test_other_app_covering_a_display_still_blocks(self):
+        infos = [
+            self.info("Other", 0, 0, 1728, 1117, layer=20, pid=8),
+            self.info("rekordbox", 0, 33, 1680, 1084, pid=72),
+        ]
+        self.assertEqual(self.top_at(infos, 16, 403).owner, "Other")
 
 
 if __name__ == "__main__":

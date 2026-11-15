@@ -9,7 +9,7 @@ Local MCP that drives three Mac apps through macOS input and Accessibility calls
 
 ## Tools
 - Read: `gui_status`, `gui_ax_tree` (`scope`, `contains`, `max_nodes`, `geometry`), `gui_screenshot` (one window, JPEG, max 1280 px).
-- Input, each with `dry_run`: `gui_menu`, `gui_ax_press`, `gui_key`, `gui_type`, `gui_click`, `gui_scroll`, `gui_activate` (`launch=true` also opens the app).
+- Input, each with `dry_run`: `gui_menu`, `gui_ax_press`, `gui_key`, `gui_type`, `gui_click`, `gui_drag`, `gui_scroll`, `gui_activate` (`launch=true` also opens the app).
 - Use this order: `gui_status`, `gui_ax_tree`, `gui_activate`, `dry_run=true`, real call, read back. Use `gui_click` last.
 - Cost, measured: a 150-node tree is about 5k characters, close to one screenshot. Use `contains` to spend less.
 

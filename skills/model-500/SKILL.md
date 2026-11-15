@@ -1,6 +1,6 @@
 ---
 name: model-500
-description: Master router for a DJ rig (2 CDJ-3000X, DJM-A9, RMX-IGNITE, rekordbox 7.2.19 on Mac). Holds the rig, tool order, session steps, and rules, then hands off to one child skill. Use when a DJ request is general, asks for status, or spans skills, such as "where are we on the DJ stuff", "what's next for my residency", "work on my sets", "help with rekordbox". A specific task goes straight to its child skill. Do not use for Ableton production, mastering, TouchDesigner, or audio devices and dictation.
+description: Master router for a DJ rig (2 CDJ-3000X, DJM-A9, RMX-IGNITE, rekordbox 7.2.19 on Mac). Holds the rig, tool order, session steps, and rules, then hands off to one child skill. Use when a DJ request is general, asks for status, or spans skills, such as "where are we on the DJ stuff", "what's next for my residency", "work on my sets", "help with rekordbox". A specific task goes straight to its child skill. Do not use for Ableton production, mastering, TouchDesigner visuals, or audio devices and dictation.
 ---
 
 # model-500
@@ -27,6 +27,7 @@ Read this. Then load one child with the Skill tool. If a child loaded first, kee
 | Load and manage drops on the RMX-IGNITE | model-500-ignite |
 | Order a set: BPM, key, energy, transitions, cue plan | model-500-sets |
 | Export to the stick, verify, wipe, My Settings, pre-gig check | model-500-export |
+| Film, record, or stream a set in TouchDesigner | model-500-stream |
 
 ## Tool order
 1. Named MCP: `rekordbox`, `audacity`, `ignite`.

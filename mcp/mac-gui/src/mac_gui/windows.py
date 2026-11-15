@@ -56,6 +56,24 @@ def list_app_windows(pid: int) -> list[Window]:
     return sorted(found, key=lambda w: (not w.onscreen, -(w.width * w.height)))
 
 
+def _display_bounds() -> list[tuple[float, float, float, float]]:
+    """Return the bounds of each active display."""
+    err, ids, _count = Quartz.CGGetActiveDisplayList(16, None, None)
+    if err:
+        return []
+    rects = (Quartz.CGDisplayBounds(i) for i in ids or [])
+    return [(r.origin.x, r.origin.y, r.size.width, r.size.height) for r in rects]
+
+
+def _is_dock_overlay(window: Window) -> bool:
+    """The Dock keeps a window that covers a whole display and takes no clicks.
+
+    The AX hit test on a real Mac returned the app under it (2026-11-06). The Dock
+    bar itself is smaller than a display, so it still blocks.
+    """
+    return window.owner == "Dock" and window.bounds in _display_bounds()
+
+
 def window_at(x: float, y: float) -> Window | None:
     """Return the top visible window at a screen point. The list comes front to back."""
     infos = Quartz.CGWindowListCopyWindowInfo(
@@ -66,6 +84,6 @@ def window_at(x: float, y: float) -> Window | None:
         if float(info.get("kCGWindowAlpha", 1)) <= 0:
             continue
         window = _from_info(info)
-        if window.layer >= 0 and window.contains(x, y):
+        if window.layer >= 0 and window.contains(x, y) and not _is_dock_overlay(window):
             return window
     return None
