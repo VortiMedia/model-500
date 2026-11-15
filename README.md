@@ -10,7 +10,7 @@
   <a href="#tools-and-status"><img src="https://img.shields.io/badge/hardware_tests-not_run-b04a22" alt="Hardware tests: not run"></a>
 </p>
 
-model-500 is a set of seven agent skills and two small MCP servers for [Claude Code](https://claude.com/claude-code). It is for DJs who use rekordbox on a Mac and want an agent to do the prep: clean a download folder, import and tag tracks, order a set from measured BPM and key, cut dialogue drops, and export to a USB stick. A skill is a folder of instructions that the agent loads when your request matches.
+model-500 is a set of eight agent skills and two small MCP servers for [Claude Code](https://claude.com/claude-code). It is for DJs who use rekordbox on a Mac and want an agent to do the prep: clean a download folder, import and tag tracks, order a set from measured BPM and key, cut dialogue drops, and export to a USB stick. A skill is a folder of instructions that the agent loads when your request matches.
 
 It was built on one rig and one library: 2 CDJ-3000X, DJM-A9, RMX-IGNITE, and rekordbox 7.2.19. **No stick from this suite has loaded on a CDJ-3000X, and no drop has played on an RMX-IGNITE.** The [status table](#tools-and-status) says what has run and what has not.
 
@@ -97,7 +97,7 @@ If the key check says no key, pyrekordbox has a command that fetches one from th
 Check the install:
 
 ```sh
-ls -l ~/.claude/skills | grep -c model-500   # 7
+ls -l ~/.claude/skills | grep -c model-500   # 8
 claude mcp list                              # ignite, mac-gui, rekordbox: connected
 ~/model-500/tests/run_all.sh                 # a tool that is absent prints SKIP
 ```
@@ -193,6 +193,10 @@ The samples skill differs. It defaults to scripts and ffmpeg, because the Audaci
 | `resolve_metadata.py` | crate | tested on fixtures only | `--no-network` only. The yt-dlp and iTunes steps did not run in this build |
 | `read_pdb.py` | export | not run | Reported "no export" on a real stick. The parser did not run on a real export in this build |
 | `stick_vs_mac.py` | export | tested on fixtures only | Track matching on fixtures. The real stick had no tracks to match |
+| `build_rig.py`, test sources | stream | proven | Noise and a tone through to a ProRes file in a live TouchDesigner |
+| `build_rig.py`, Osmo and DJM-A9 | stream | not run | Needs the camera and the mixer connected |
+| `find_events.py`, `vec_rig.py` | stream | proven | One 40 s offline render on a real clip: 960 frames, picture sync 0 frames off. Thresholds fit that clip only. No person has reviewed the output |
+| Syphon to OBS | stream | not run | OBS is not installed |
 | CDJ-3000X load test | Hardware | not run | No stick from this suite has loaded on a CDJ |
 | RMX-IGNITE playback | Hardware | not run | No drop from this suite has played on the unit. Native export paths and headers were inspected read-only |
 

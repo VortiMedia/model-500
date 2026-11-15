@@ -73,6 +73,7 @@ class Step:
     label: str
     release: bool = False
     delay: float = 0.0
+    cleanup: bool = False  # sent even if the guard stops the run: drops a held mouse button
 
 
 class Aborted(Refused):
@@ -193,6 +194,23 @@ def build_click(
     return steps
 
 
+def build_drag(x1: float, y1: float, x2: float, y2: float, hops: int = 12) -> list[Step]:
+    """Press at the start, move in hops so the app sees a real drag, release at the end."""
+    code = Quartz.kCGMouseButtonLeft
+    start, end = (x1, y1), (x2, y2)
+    move = Quartz.CGEventCreateMouseEvent(_source(), Quartz.kCGEventMouseMoved, start, code)
+    steps = [Step(move, "hid", f"move to {x1:.0f},{y1:.0f}", delay=0.05)]
+    down = Quartz.CGEventCreateMouseEvent(_source(), Quartz.kCGEventLeftMouseDown, start, code)
+    steps.append(Step(down, "hid", f"left down at {x1:.0f},{y1:.0f}", delay=0.15))
+    for hop in range(1, hops + 1):
+        point = (x1 + (x2 - x1) * hop / hops, y1 + (y2 - y1) * hop / hops)
+        event = Quartz.CGEventCreateMouseEvent(_source(), Quartz.kCGEventLeftMouseDragged, point, code)
+        steps.append(Step(event, "hid", f"drag to {point[0]:.0f},{point[1]:.0f}", delay=0.03))
+    up = Quartz.CGEventCreateMouseEvent(_source(), Quartz.kCGEventLeftMouseUp, end, code)
+    steps.append(Step(up, "hid", f"left up at {x2:.0f},{y2:.0f}", True, 0.1, cleanup=True))
+    return steps
+
+
 def build_scroll(x: float, y: float, direction: str, amount: int) -> list[Step]:
     deltas = {"up": (1, 0), "down": (-1, 0), "left": (0, 1), "right": (0, -1)}
     if direction not in deltas:
@@ -224,7 +242,7 @@ def _post(step: Step, pid: int) -> None:
 def send(steps: list[Step], pid: int, guard: Callable[[], None]) -> int:
     """Run the guard before every event. A failed guard stops the run and sends only a release."""
     posted = 0
-    for step in steps:
+    for index, step in enumerate(steps):
         try:
             guard()
         except Refused as refusal:
@@ -232,6 +250,11 @@ def send(steps: list[Step], pid: int, guard: Callable[[], None]) -> int:
             if step.release:
                 _post(step, pid)
                 posted += 1
+            elif index:
+                for later in steps[index + 1 :]:
+                    if later.cleanup:
+                        _post(later, pid)
+                        posted += 1
             raise Aborted(posted, str(refusal)) from refusal
         _post(step, pid)
         posted += 1

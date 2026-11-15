@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- `model-500-stream` skill: film a set in TouchDesigner with an Osmo webcam and the DJM-A9 USB mix, record ProRes, send Syphon to OBS.
 - `AGENTS.md` with install gates and checks, and `CLAUDE.md`, which imports it.
 - README: a paste-in install prompt, backup and key steps, install checks, and a full links section.
 - `docs/tools/audacity.md`: exact setup commands.

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-model-500 is seven skills and two MCP servers for DJ prep with rekordbox on a Mac. Only Claude Code is tested. On a host with no skill loader, read `skills/model-500/SKILL.md` and follow its routes.
+model-500 is eight skills and two MCP servers for DJ prep with rekordbox on a Mac. Only Claude Code is tested. On a host with no skill loader, read `skills/model-500/SKILL.md` and follow its routes.
 
 Pick one branch:
 
@@ -24,7 +24,7 @@ Run [Quick start](README.md#quick-start) in order, with these gates:
 
 Install is done when all of these hold:
 
-- `ls -l ~/.claude/skills | grep -c model-500` prints 7.
+- `ls -l ~/.claude/skills | grep -c model-500` prints 8.
 - `claude mcp list` shows `ignite`, `mac-gui`, and `rekordbox` as connected.
 - `tests/run_all.sh` passes. Report each SKIP line.
 - The user knows to start a new chat. New MCPs and skills load only there.
