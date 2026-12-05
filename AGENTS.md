@@ -38,5 +38,5 @@ Report what ran and what did not. Send real input through `mac-gui` only while t
 - Commit with a GitHub noreply email.
 - A new failure goes in `docs/failures.md` and in the `## Do not` list of its skill. See [CONTRIBUTING.md](CONTRIBUTING.md).
 - A skill must pass [docs/skill-standards.md](docs/skill-standards.md): short sentences, controlled language, body under 120 lines.
-- Status words in the README are *proven*, *tested on fixtures only*, and *not run*. Use the word that matches what ran. A dry run proves only the dry run.
+- Status words in `docs/status.md` are *proven*, *tested on fixtures only*, and *not run*. Use the word that matches what ran. A dry run proves only the dry run.
 - Pin third-party code. A change to a pinned commit means a new test against a real library.

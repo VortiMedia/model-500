@@ -33,9 +33,9 @@ To check for your own private terms, list them in `state/private-terms.txt`, one
 1. Create `skills/<name>/SKILL.md`. Optional folders are `scripts/` and `references/`. Do not add a README inside the skill.
 2. Follow `docs/skill-standards.md`. The description says what the skill does, when to use it, and when not to. The body stays under 120 lines.
 3. Add `tests/<name>/triggers.md`: 3 or more prompts that must trigger, 3 or more paraphrases, 3 or more that must not.
-4. Add a route to `skills/model-500/SKILL.md`, and add a row to the status table in `README.md`.
+4. Add a route to `skills/model-500/SKILL.md`, and add a row to the status table in `docs/status.md`.
 5. Run `scripts/install.sh`, then test the skill in a new chat. Say in your pull request what ran for real.
 
 ## Status words
 
-The status table in `README.md` uses three words. Use the one that matches what ran. **Proven** means it ran on real data. **Tested on fixtures only** means generated data. **Not run** means neither. A dry run proves only the dry run.
+The status table in `docs/status.md` uses three words. Use the one that matches what ran. **Proven** means it ran on real data. **Tested on fixtures only** means generated data. **Not run** means neither. A dry run proves only the dry run.

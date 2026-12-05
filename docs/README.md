@@ -1,11 +1,18 @@
 # Docs
 
-Start with the [README](../README.md) for install and tool status. This page lists the depth.
+Start with the [README](../README.md) for install. This page lists the depth.
 
 ## Records
 
 - [failures.md](failures.md): the failure log. 42 entries from real sessions, each with one rule. The `## Do not` list in each skill draws from it.
 - [sample-mining.md](sample-mining.md): what the first dialogue-mining run did, and where it stopped.
+
+## Status and use
+
+- [status.md](status.md): what is proven, tested on fixtures only, and not run.
+- [skills.md](skills.md): the skill map and the order the skills try tools in.
+- [troubleshooting.md](troubleshooting.md): results that look like bugs and are not.
+- [credits.md](credits.md): the projects this runs on, with pinned versions, and the disclaimer.
 
 ## Rules for writing skills
 
@@ -28,5 +35,5 @@ Start with the [README](../README.md) for install and tool status. This page lis
 
 ## Project
 
-- [AGENTS.md](../AGENTS.md): install and repo rules for agents. `CLAUDE.md` imports it.
-- [CONTRIBUTING.md](../CONTRIBUTING.md), [SECURITY.md](../SECURITY.md), [CHANGELOG.md](../CHANGELOG.md), [LICENSE](../LICENSE).
+- [AGENTS.md](../AGENTS.md): install and repo rules for agents.
+- [CONTRIBUTING.md](../CONTRIBUTING.md), [SECURITY.md](../SECURITY.md), [LICENSE](../LICENSE).

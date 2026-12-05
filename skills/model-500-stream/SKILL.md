@@ -85,7 +85,7 @@ A public stream of a set can draw copyright claims. Tell the user once. The choi
 - Do not use H.264 in TD. The Non-Commercial licence blocks it. Convert after the set with `ffmpeg`.
 
 ## Not proven
-See the status table in `README.md`. Rig status lives in `state/STATE.md`.
+See the status table in `docs/status.md`. Rig status lives in `state/STATE.md`.
 
 ## Example
 User says "film the set". Run session start. Give the physical steps. Build. Show one frame and the levels. Ask for framing OK. Start the recording when the user says go. Check the file grows.
