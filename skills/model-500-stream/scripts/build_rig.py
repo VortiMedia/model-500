@@ -1,10 +1,3 @@
-# Build the set rig inside a running TouchDesigner. Run through execute_python_script:
-#   import os;exec(open(os.path.expanduser('~/model-500/skills/model-500-stream/scripts/build_rig.py')).read())
-# Set RIG_TEST=1 first for noise and a tone in place of the camera and the mixer.
-# Set RIG_OUT='/some/folder' first to change the output folder.
-# Safe to run twice: the MCP server can run the last line of a script again.
-# All helpers stay inside build(): exec with separate locals hides top-level names from functions.
-
 EXT = r'''
 import os, time
 
@@ -61,7 +54,6 @@ def build(test, outdir):
                 return name, label
         return None, None
 
-    # Read the device menus first, so a missing device changes nothing in the project.
     probe = root.create(baseCOMP, '_set_rig_probe')
     try:
         vp = probe.create(videodeviceinTOP, 'v')
@@ -136,7 +128,6 @@ def build(test, outdir):
     pull.par.framestart = True
     pull.par.active = True
 
-    # The Osmo sends 30 fps. A lower cook rate leaves more CPU for rekordbox. It is not saved unless the project is saved.
     project.cookRate = 30
 
     for i, n in enumerate(rig.children):

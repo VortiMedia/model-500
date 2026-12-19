@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TERMS_FILE = ROOT / "state" / "private-terms.txt"
 HOME_PATH = re.compile("/" + "Users" + "/")
-EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")  # A version tag such as tool@v1.2.3 ends in a digit.
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 SKIP_DIRS = {".git", ".venv", "__pycache__", "scratch"}
 SKIP_FILES = {"state/PROFILE.md", "state/STATE.md", "state/failures-private.md",
               "state/private-terms.txt", "state/gui-actions.log"}
@@ -64,7 +64,7 @@ def scan(path, terms):
     try:
         text = path.read_text(encoding="utf-8")
     except (UnicodeDecodeError, OSError):
-        return []  # binary or unreadable
+        return []
     hits = []
     for n, line in enumerate(text.splitlines(), 1):
         low = line.lower()

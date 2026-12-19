@@ -49,7 +49,6 @@ _MODIFIERS = {
 
 _CANON = {"command": "cmd", "super": "cmd", "meta": "cmd", "control": "ctrl", "opt": "alt", "option": "alt"}
 
-# System chords. Each one leaves the target app, or ends an app or the session.
 _BLOCKED_CHORDS = {
     (frozenset(mods), key)
     for mods, key in [
@@ -69,11 +68,11 @@ _BLOCKED_CHORDS = {
 @dataclass
 class Step:
     event: object
-    route: str  # "pid" or "hid"
+    route: str
     label: str
     release: bool = False
     delay: float = 0.0
-    cleanup: bool = False  # sent even if the guard stops the run: drops a held mouse button
+    cleanup: bool = False
 
 
 class Aborted(Refused):
@@ -246,7 +245,6 @@ def send(steps: list[Step], pid: int, guard: Callable[[], None]) -> int:
         try:
             guard()
         except Refused as refusal:
-            # A release only lets go of a key or button this run already pressed.
             if step.release:
                 _post(step, pid)
                 posted += 1

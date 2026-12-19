@@ -88,7 +88,6 @@ def main():
             print(" ", rel)
     print("\nA wipe removes all of the above. Name each stick_only and size_differs file to the user.")
     if report is not None:
-        # Replace the report, rather than truncating an outside hard link to an audited file.
         with tempfile.TemporaryDirectory(prefix=".audit-report-", dir=report.parent) as tmp:
             staged = Path(tmp) / "report.json"
             staged.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")

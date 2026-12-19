@@ -1,10 +1,4 @@
 #!/usr/bin/env bash
-# Run every automatic test, each with the Python it needs. Sends no real input to any app.
-# test_mac_gui.py opens one throwaway window that cannot take focus.
-#
-# Usage: tests/run_all.sh
-# Exit 1 if a test fails. A test whose tool is not installed counts as SKIP and does not fail.
-# Audacity venv override: AUDACITY_PY=/path/to/python tests/run_all.sh
 set -uo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

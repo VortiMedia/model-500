@@ -30,7 +30,6 @@ MAX_CHILDREN_SHOWN = 40
 SEARCH_NODE_LIMIT = 5000
 SEARCH_DEPTH_LIMIT = 30
 
-# These items reach outside the allowlisted app, or end the app or the session.
 BLOCKED_MENUS = {"apple", "services"}
 BLOCKED_ITEM = re.compile(
     r"^(quit|exit|force quit|log out|shut down|restart|sleep|lock screen)\b", re.IGNORECASE

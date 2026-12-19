@@ -1,12 +1,4 @@
 #!/usr/bin/env bash
-# Link each skills/* folder of this repo into ~/.claude/skills/.
-#
-# Usage:
-#   scripts/install.sh              create or repair the links
-#   scripts/install.sh --uninstall  remove only the links that point into this repo
-#
-# You can run it more than once. It never overwrites a real file or folder.
-# It exits 1 if it refused anything.
 set -euo pipefail
 
 repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

@@ -40,7 +40,6 @@ def find_drops(env):
             if drops and i - drops[-1] < 8:
                 continue
             drops.append(i)
-    # Move each drop to the first strong kick in that second.
     return [round(d + int(np.argmax(env[d * 20:d * 20 + 20] > peaks[d] * 0.5)) / 20, 2) for d in drops]
 
 

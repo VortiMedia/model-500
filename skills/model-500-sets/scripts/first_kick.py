@@ -12,7 +12,7 @@ import argparse, json, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 sys.path.insert(0, os.path.expanduser("~/model-500/skills/model-500-library/scripts"))
-SR, HOP, WIN = 4000, 20, 100  # 5 ms hop, 25 ms window
+SR, HOP, WIN = 4000, 20, 100
 FPS = SR / HOP
 
 
@@ -62,7 +62,6 @@ def analyze(t):
     ref = float(np.percentile(peak[punchy], 75))
     kick = punchy & (peak >= 0.45 * ref) & ((tail < 0.75 * peak) | (contrast >= 3))
     res["kick_beats"] = int(kick.sum())
-    # Earliest kick that repeats: 3+ of the next 8 beats. A lone hit is likely a bass note or a fill.
     idx = np.flatnonzero(kick)
     best, score = None, -1
     for i in idx:

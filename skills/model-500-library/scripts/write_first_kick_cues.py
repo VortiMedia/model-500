@@ -10,7 +10,7 @@ import argparse, bisect, json, os, sys, uuid
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _rbcommon import RB_DIR, nfc, open_db, rekordbox_running
 HOT_CUE_A = 1
-GREEN_INDEX = 1  # rekordbox hot cue color table
+GREEN_INDEX = 1
 SNAP_S = 0.045
 
 

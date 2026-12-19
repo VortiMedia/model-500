@@ -119,7 +119,6 @@ def main():
             print(f"{name}: size={os.path.getsize(p)}")
     print("NOTE: a CDJ test is still needed to prove the stick loads.")
     if report is not None:
-        # Replace the report, rather than truncating an outside hard link to an audited file.
         with tempfile.TemporaryDirectory(prefix=".audit-report-", dir=report.parent) as tmp:
             staged = Path(tmp) / "report.json"
             staged.write_text(json.dumps({"tracks": tracks, "nodes": nodes}, indent=1, default=str), encoding="utf-8")

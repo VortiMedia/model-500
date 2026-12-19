@@ -17,7 +17,6 @@ from types import MappingProxyType
 
 LSAPPINFO = "/usr/bin/lsappinfo"
 
-# Bundle IDs read from each app's Contents/Info.plist on 2026-11-06.
 ALLOWED_APPS = MappingProxyType(
     {
         "com.pioneerdj.rekordboxdj": "rekordbox",

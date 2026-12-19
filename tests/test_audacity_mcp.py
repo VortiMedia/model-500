@@ -36,7 +36,6 @@ async def _run():
             names = {t.name for t in tools}
             result = None
             if not _bridge_up():
-                # Read-only query; with no bridge it must error, not hang or crash.
                 result = await asyncio.wait_for(session.call_tool("project_get_info", {}), 60)
             return init, names, result
 

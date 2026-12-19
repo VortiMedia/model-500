@@ -129,7 +129,6 @@ class StdioProtocol(unittest.TestCase):
             for tool, args in input_calls("rekordbox"):
                 result = payload(await session.call_tool(tool, args))
                 if not result["ok"]:
-                    # With rekordbox open, the sample path may not exist. That is still a clean refusal.
                     self.assertTrue(running, f"{tool}: {result}")
                     self.assertEqual(result["events_posted"], 0)
                     continue
@@ -295,13 +294,12 @@ class Guards(unittest.TestCase):
 
         def flips(bundle):
             calls[0] += 1
-            return calls[0] <= 4  # one planning check, then 3 event checks pass
+            return calls[0] <= 4
 
         with mock.patch.object(apps, "is_frontmost", flips):
             result = json.loads(server.gui_type("rekordbox", "abcdef"))
         self.assertFalse(result["ok"])
         self.assertIn("stopped after", result["refused"])
-        # Down a, up a, down b, then the guard fails on up b. That release goes out, and nothing else.
         self.assertEqual(result["events_posted"], 4)
         self.assertEqual(len(self.posted), 4)
         self.assertIn("up", self.posted[-1])
@@ -397,7 +395,7 @@ class Allowlist(unittest.TestCase):
     def test_allowlist_matches_info_plist(self):
         self.assertEqual(set(apps.ALLOWED_APPS), set(BUNDLE_PATHS))
         for bundle, path in BUNDLE_PATHS.items():
-            if not os.path.isdir(path):  # The vendor apps are optional. CI runners do not have them.
+            if not os.path.isdir(path):
                 continue
             with open(f"{path}/Contents/Info.plist", "rb") as handle:
                 self.assertEqual(plistlib.load(handle)["CFBundleIdentifier"], bundle)

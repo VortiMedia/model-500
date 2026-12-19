@@ -440,7 +440,6 @@ def ignite_prepare_sample(
     if dry_run:
         return {"ok": True, "dry_run": True, "output_written": False, **plan}
 
-    # Upmix before measuring: mono to stereo drops the level by 3 dB, so the gain must include it.
     filters = [
         f"atrim=start={start}:end={end}",
         "asetpts=PTS-STARTPTS",
@@ -469,7 +468,6 @@ def ignite_prepare_sample(
     if result.returncode != 0:
         temp.unlink(missing_ok=True)
         return {"ok": False, "reason": "ffmpeg failed: " + result.stderr[-400:], "output_written": False}
-    # FFmpeg can write WAVE_FORMAT_EXTENSIBLE. Keep the PCM frames, but use a classic PCM header.
     with wave.open(str(temp), "rb") as reader:
         params = reader.getparams()
         frames = reader.readframes(reader.getnframes())

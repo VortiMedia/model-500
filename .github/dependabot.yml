@@ -11,6 +11,5 @@ updates:
     schedule:
       interval: monthly
     ignore:
-      # Both servers pin mcp below 2. Version 2.3.0 fails the MCP tests.
       - dependency-name: mcp
         update-types: ["version-update:semver-major"]

@@ -10,13 +10,10 @@ permissions:
 
 jobs:
   checks:
-    # Stdlib only. No audio tools, vendor apps, or hardware.
-    # state/private-terms.txt is gitignored, so check_public skips the private-term scan here.
-    # Its home-path and email checks still run.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
       - run: python3 tests/lint_skills.py
@@ -24,16 +21,13 @@ jobs:
       - run: python3 tests/test_scripts.py
 
   mcp:
-    # The ignite server reads /Volumes and calls diskutil, so its tests stay off Ubuntu.
-    # mac-gui passes with no macOS permissions: the tests that need a grant skip themselves.
-    # Left out everywhere: test_audacity_mcp.py, because it needs a third-party clone.
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: "3.12"
-      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e # v10.4.1
+      - uses: astral-sh/setup-uv@2a39bcff78b189a5800d31cfcf0205c7a3e8381e
       - run: brew install ffmpeg
       - run: python3 tests/test_ignite_mcp.py
       - name: mac-gui tests

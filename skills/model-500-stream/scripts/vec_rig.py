@@ -1,14 +1,4 @@
-# Machine-vision look for a set clip. Footage stays clean and cold. Only drops and stutters add marks.
-# Hairline optical-flow vectors and fine particles follow real motion. Stutters freeze moving blocks. No text.
-# A label logo on a small CRT panel pulses on the kick, only if the user supplies a logo. Set VEC_LOGO to a PNG with ink in alpha.
-# Build:  import os;VEC_CLIP='/path/clip.mp4';VEC_EVENTS='/path/events.tsv';VEC_LOGO='/path/logo.png';exec(open(os.path.expanduser('~/model-500/skills/model-500-stream/scripts/vec_rig.py')).read())
-# Render: op('/project1/set_vec/ext').module.render(start_s, secs, '/path/out.mov')   then mux audio with ffmpeg.
-# Loop:   op('/project1/set_vec/ext').module.loop(start_s, secs)   plays the rig live. stop() ends it.
-# Tune:   op('/project1/set_vec').store(key, value). Keys are in TUNE.
-
 W, H = 1280, 720
-# vec_min sits above the flow noise: on a wide shot, 90% of flow is under 0.02 and 99.9% is under 0.23.
-# dots is the opacity of particles and vector origin points.
 TUNE = {'vec_gain': 90.0, 'vec_min': 0.05, 'emit': 0.03, 'freeze': 0.55, 'dots': 0.4}
 
 EXT = r'''
@@ -100,7 +90,6 @@ const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 '''
 
-# Lucas-Kanade optical flow. Output: flow in low-res pixels per frame.
 FLOW = COMMON + r'''
 #define L(i, uv) dot(texture(sTD2DInputs[i], uv).rgb, LUMA)
 void main() {
@@ -166,7 +155,6 @@ void main() {
 }
 '''
 
-# State texture: x, y (y in 0..0.5625), life, seed.
 PARTICLES = COMMON + r'''
 uniform float uDrop;
 uniform float uFrame;
@@ -196,7 +184,6 @@ void main() {
 }
 '''
 
-# Stutter: moving 16 px blocks hold an older frame, like a broken codec.
 HOLD = COMMON + r'''
 uniform float uStut;
 uniform float uFrame;
@@ -231,7 +218,6 @@ void main() {
 }
 '''
 
-# Label on a small CRT panel. Positive image, so the eyes stay right. No RGB split: the look is cold phosphor.
 CRT = COMMON + r'''
 uniform float uKick;
 uniform float uDrop;

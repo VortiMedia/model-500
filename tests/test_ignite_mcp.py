@@ -18,7 +18,6 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 SERVER_DIR = REPO / "mcp/ignite-mcp"
 UV = shutil.which("uv") or str(Path.home() / ".local/bin/uv")
-# The vendor app is optional. CI runners and most contributors do not have it.
 APP = Path("/Applications/RMX-IGNITE Sample Manager.app")
 SCRATCH = Path(os.environ.get("IGNITE_TEST_SCRATCH") or tempfile.mkdtemp(prefix="ignite-test-"))
 EXPECTED_TOOLS = {
@@ -246,7 +245,6 @@ class IgniteMcpTest(unittest.TestCase):
         self.assertFalse(dry["output_written"])
         self.assertFalse(out.exists())
 
-        # dry_run guards these two calls: even a broken refusal check could not write here.
         for blocked in ("/Volumes/__m500_absent__/x", str(Path.home() / "Library/Pioneer/x")):
             result = self.client.call(
                 "ignite_prepare_sample",

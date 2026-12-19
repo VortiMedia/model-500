@@ -108,7 +108,6 @@ def _input(tool: str, app: str, args: dict, dry_run: bool, planner: Callable[[st
                      would_refuse=problems, **plan.details)
     if problems:
         return _refused(tool, bundle, args, False, " ".join(problems))
-    # The log line comes first. If it cannot be written, no input is sent.
     audit.record(tool, bundle, args, False, "attempt")
     try:
         result = plan.execute()
@@ -323,7 +322,7 @@ def gui_click(
     def planner(bundle: str, pid: int | None) -> Plan:
         point, problems = _point(bundle, pid, x, y, space)
         if point is None:
-            events.build_click(0, 0, button, clicks, modifiers)  # still validates the arguments
+            events.build_click(0, 0, button, clicks, modifiers)
             return Plan([], lambda: {}, problems)
         steps = events.build_click(*point, button, clicks, modifiers)
         return _event_plan(steps, bundle, pid, point, problems, screen_point=point)
@@ -408,7 +407,7 @@ def gui_scroll(
     def planner(bundle: str, pid: int | None) -> Plan:
         point, problems = _point(bundle, pid, x, y, space)
         if point is None:
-            events.build_scroll(0, 0, direction, amount)  # still validates the arguments
+            events.build_scroll(0, 0, direction, amount)
             return Plan([], lambda: {}, problems)
         return _event_plan(events.build_scroll(*point, direction, amount), bundle, pid, point, problems)
 

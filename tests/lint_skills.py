@@ -106,14 +106,12 @@ def lint_skill(md: Path):
         for sent in re.split(r"(?<=[.!?])\s+", t):
             if re.search(r"\b(the user|the dj)\b", sent.lower()) and PRONOUN.search(sent):
                 errs.append(f"line {n}: gendered pronoun near the user")
-    # filler and pronouns also apply to the description
     if fm and fm.get("description"):
         d = fm["description"].lower()
         for w in BANNED:
             if re.search(r"\b" + re.escape(w) + r"\b", d):
                 errs.append(f"description: filler '{w}'")
 
-    # sentence length, prose only
     for n, t in prose_lines(lines, body):
         clean = re.sub(r"`[^`]*`", "X", t)
         clean = re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", clean)
